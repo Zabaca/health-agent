@@ -1,14 +1,29 @@
+# Recipients (an age public key carries no identity):
+#   age1cq0k9s...  James's first Mac key (2026-03-10), shared with a second person and retired as a recipient
+#                   elsewhere; kept here because these files still open with it.
+#   age187xe7s...  UNATTRIBUTED (see Zabaca/leeandco's .sops.yaml): kept as it was.
+#   age18z7vej...  `james`, a people-only Key Broker key at keys.zabaca.com (added 2026-12-07 so that deleting the
+#                   Mac's keys cannot lock James out). Only his Cloudflare Access sign-in reaches it; no CI rule admits it.
+#   age1mxyp0s...  Home's offline key (2026-12-06); its private half is in James's keepass. The way in when the
+#                   broker cannot answer.
+# The committed .enc files are matched too, so `sops updatekeys` finds a rule for them.
 creation_rules:
-  - path_regex: apps/mobile/keys/private-key\.pem$
+  - path_regex: apps/mobile/keys/private-key\.pem(\.enc)?$
     input_type: binary
     age: >-
       age1cq0k9s88fmx7kkaqqvuf290lelyt8gkeglwvsd2r3ezuqyla7aps7x4q2j,
-      age187xe7sc7mgxc4m9nwvp6xqgdyel4ualtjecqrvjcteu9h7kf5u8qlscmak
-  - path_regex: apps/mobile/store\.config\.json$
+      age187xe7sc7mgxc4m9nwvp6xqgdyel4ualtjecqrvjcteu9h7kf5u8qlscmak,
+      age18z7vejc5dljen4al6cajn82djp4psxhh337kfwjergksn6ptdggs6sz2yw,
+      age1mxyp0sfcpckajrw3ufyekap6mdcnrdqau2s2jeugp8ng9ep8cc6qyh9hud
+  - path_regex: apps/mobile/store\.config(\.enc)?\.json$
     age: >-
       age1cq0k9s88fmx7kkaqqvuf290lelyt8gkeglwvsd2r3ezuqyla7aps7x4q2j,
-      age187xe7sc7mgxc4m9nwvp6xqgdyel4ualtjecqrvjcteu9h7kf5u8qlscmak
+      age187xe7sc7mgxc4m9nwvp6xqgdyel4ualtjecqrvjcteu9h7kf5u8qlscmak,
+      age18z7vejc5dljen4al6cajn82djp4psxhh337kfwjergksn6ptdggs6sz2yw,
+      age1mxyp0sfcpckajrw3ufyekap6mdcnrdqau2s2jeugp8ng9ep8cc6qyh9hud
   - path_regex: \.yaml$
     age: >-
       age1cq0k9s88fmx7kkaqqvuf290lelyt8gkeglwvsd2r3ezuqyla7aps7x4q2j,
-      age187xe7sc7mgxc4m9nwvp6xqgdyel4ualtjecqrvjcteu9h7kf5u8qlscmak
+      age187xe7sc7mgxc4m9nwvp6xqgdyel4ualtjecqrvjcteu9h7kf5u8qlscmak,
+      age18z7vejc5dljen4al6cajn82djp4psxhh337kfwjergksn6ptdggs6sz2yw,
+      age1mxyp0sfcpckajrw3ufyekap6mdcnrdqau2s2jeugp8ng9ep8cc6qyh9hud
